@@ -1,0 +1,229 @@
+/* Cài đặt chung & cuộn mượt khi bấm Skip link */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 100%;
+  background-color: #f4f6f0;
+  color: #1f2933;
+}
+
+header,
+nav,
+main,
+footer {
+  box-sizing: border-box;
+}
+
+/* Nút "Skip to Main Content" thiết kế gọn ở góc trên bên phải header */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  padding: 6px 14px;
+  background-color: #2d6a4f;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.skip-link:hover,
+.skip-link:focus {
+  background-color: #d8f3dc;
+  color: #1b4332;
+  outline: 2px solid #b7e4c7;
+  outline-offset: 2px;
+}
+
+/* Phần đầu trang */
+header {
+  background-color: #1b4332;
+  border-bottom: 4px solid #74c69d;
+  text-align: center;
+  padding: 52px 20px 44px;
+}
+
+/* Bước 4: Giữ đúng inline-block và width: 80%, tạo dáng thanh menu nổi */
+nav {
+  display: inline-block;
+  width: 80%;
+  background-color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* Căn ngang menu qua nav ul (không đụng tới thẻ li đang bị comment) */
+nav ul {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  vertical-align: middle;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #1b4332;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: #d8f3dc;
+  color: #143627;
+}
+
+/* Bước 5: Bộ chọn hậu duệ nav img rộng 10%, bo tròn như logo avatar */
+nav img {
+  width: 10%;
+  min-width: 52px;
+  max-width: 72px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 16px;
+  border: 3px solid #d8f3dc;
+}
+
+/* Tiêu đề chính */
+h1 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f4f6f0;
+  font-size: 2.5rem;
+  letter-spacing: 0.02em;
+  margin: 28px 0 0;
+}
+
+/* Nội dung chính dạng thẻ trắng nổi */
+main {
+  background-color: #ffffff;
+  font-size: 18px;
+  width: 92%;
+  max-width: 1000px;
+  margin: 36px auto;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(27, 67, 50, 0.08);
+}
+
+p {
+  line-height: 1.7;
+}
+
+main p {
+  max-width: 70ch;
+  margin: 0 auto 18px;
+}
+
+main p:last-child {
+  margin-bottom: 0;
+}
+
+main a {
+  color: #14532d;
+  font-weight: 600;
+  text-decoration-color: #95d5b2;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+main a:hover,
+main a:focus {
+  color: #0b331b;
+  text-decoration-color: #14532d;
+}
+
+/* Chân trang */
+footer {
+  background-color: #1b4332;
+  border-top: 4px solid #74c69d;
+  color: #e9f2ec;
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0 auto;
+  max-width: 70ch;
+}
+
+footer a {
+  color: #b7e4c7;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+footer a:hover,
+footer a:focus {
+  color: #ffffff;
+}
+
+/* Bước 3: Comment vô hiệu hóa kiểu dáng cũ của phần tử li */
+/*
+li {
+  display: inline-block;
+  width: 200px;
+}
+*/
+
+/* Bước 6 & 8: Lưới 2 cột (40% mỗi cột) cho trang neighborhood.html */
+.grid {
+  display: grid;
+  grid-template-columns: 40% 40%;
+  justify-content: space-evenly;
+  align-items: center;
+  row-gap: 28px;
+}
+
+/* Bước 7: Chỉ phóng to ảnh nằm trong .grid (không ảnh hưởng .flex) */
+.grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grid img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(27, 67, 50, 0.22);
+}
+
+/* Bước 9: Bố cục Flexbox cho trang parks.html (9 ảnh chia đẹp 3x3 trên màn lớn) */
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.flex img {
+  width: 240px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flex img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(27, 67, 50, 0.22);
+}
